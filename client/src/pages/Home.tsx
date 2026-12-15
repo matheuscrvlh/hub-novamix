@@ -6,6 +6,7 @@ import { getMe } from '../api/users.ts'
 import Button from '../components/Button.tsx'
 import Logo from '../components/Logo.tsx'
 import Footer from '../components/Footer.tsx'
+import DeliveryReminder from '../components/DeliveryReminder.tsx'
 import {
     AppWindow,
     ArrowUpRight,
@@ -292,6 +293,7 @@ export default function Home() {
 
     return (
         <main className='w-full min-h-screen bg-gray dark:bg-dark-bg flex flex-col'>
+            <DeliveryReminder />
             <header className='sticky top-0 z-10 w-full border-b border-black/5 bg-white/85 backdrop-blur dark:bg-dark-surface/85 dark:border-dark-border'>
                 <div className='mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6'>
                     <div className='flex items-center gap-3'>
