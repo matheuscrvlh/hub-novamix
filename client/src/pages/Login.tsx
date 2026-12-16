@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { auth } from '../api/auth.ts'
 import { useAuth } from '../hooks/useAuth.ts'
+import { getRedirectUrl } from '../lib/redirect.ts'
 import Button from '../components/Button.tsx'
 import Input from '../components/Input.tsx'
 import Alert from '../components/Alert.tsx'
@@ -25,7 +26,13 @@ export default function Login() {
         try {
             const result = await auth({ user, password })
             authLogin(result.token)
-            navigate('/home')
+
+            const redirectUrl = getRedirectUrl(window.location.search)
+            if (redirectUrl) {
+                window.location.replace(redirectUrl)
+            } else {
+                navigate('/home')
+            }
         } catch (error) {
             setErro(error instanceof Error ? error.message : 'Erro ao efetuar login.')
             setEnviando(false)
